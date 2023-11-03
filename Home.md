@@ -352,77 +352,44 @@ In the grand tapestry of renewable energy, precise forecasting stands out as a c
 
 ## <a name="references"></a>11. References & Further Reading
 
-1. Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. **"Adapting PVGIS to Trends in Climate, Technology and User Needs."** 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911. [Link to Paper](#)
+## References
 
-2. **European Commission Joint Research Centre (JRC)**. PVGIS: A free tool by the JRC that offers maps and information on solar resources worldwide. [PVGIS Website](https://re.jrc.ec.europa.eu/pvg_tools/en/#MR)
+1. Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. "Adapting PVGIS to Trends in Climate, Technology and User Needs." 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911.
 
-3. Li, D.H.W.; Lam, T.N.T. **"Determining the optimal tilt angle and orientation for solar energy collection based on measured solar radiance data."** International Journal of Photoenergy, 2007. [Link to Paper](#)
+2. European Commission Joint Research Centre (JRC). PVGIS: A free tool by the JRC that offers maps and information on solar resources worldwide. [PVGIS Website](https://re.jrc.ec.europa.eu/pvg_tools/en/#MR)
 
-4. Stoffel, T.; Renne, D.; Myers, D.; Wilcox, S.; Sengupta, M.; George, R.; Turchi, C. **"Concentrating Solar Power: Best Practices Handbook for the Collection and Use of Solar Resource Data."** NREL/TP-550-47465. [NREL Publications](https://www.nrel.gov/docs/fy10osti/47465.pdf)
+3. Li, D.H.W.; Lam, T.N.T. "Determining the optimal tilt angle and orientation for solar energy collection based on measured solar radiance data." International Journal of Photoenergy, 2007.
 
-5. **EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF)**. Detailed information about the SARAH solar radiation data record. [CM SAF Website](https://www.cmsaf.eu/)
+4. Stoffel, T.; Renne, D.; Myers, D.; Wilcox, S.; Sengupta, M.; George, R.; Turchi, C. "Concentrating Solar Power: Best Practices Handbook for the Collection and Use of Solar Resource Data." NREL/TP-550-47465. [NREL Publications](https://www.nrel.gov/docs/fy10osti/47465.pdf)
 
-6. **"Introduction to Solar Radiation."** Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/n/introduction-to-solar-radiation)
+5. EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF). Detailed information about the SARAH solar radiation data record. [CM SAF Website](https://www.cmsaf.eu/)
+
+6. "Introduction to Solar Radiation." Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/n/introduction-to-solar-radiation)
+
+7. European Centre for Medium-Range Weather Forecasts (ECMWF). ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
+
+8. GeoTIFF Format Specification. A standard for georeferenced raster imagery. [GeoTIFF Specification](https://www.ogc.org/standards/geotiff).
+
+9. Duffie, J.A., & Beckman, W.A. "Solar Engineering of Thermal Processes". Wiley, 2013.
+
+10. Kumar, R.; Rosen, M.A.; Kumar, A. "Performance evaluation of solar photovoltaic technologies under temperature variations." Renewable and Sustainable Energy Reviews, 15(9), 4436-4440, 2011.
+
+11. Muneer, T.; Asif, M.; Munawwar, S. "Sustainable production of solar electricity with particular reference to the Indian economy." Renewable and Sustainable Energy Reviews, 11(8), 1621-1636, 2007.
+
+12. Huld, T.; Müller, R.; Gambardella, A. "A new solar radiation database for estimating PV performance in Europe and Africa." Solar Energy, 86(6), 1803-1815, 2012.
+
+13. Sengupta, M.; Xie, Y.; Lopez, A.; Habte, A.; Maclaurin, G.; Shelby, J. "The National Solar Radiation Data Base (NSRDB)." Renewable and Sustainable Energy Reviews, 89, 51-60, 2018.
+
+14. Dee, D. P.; Uppala, S. M.; Simmons, A. J.; Berrisford, P.; Poli, P.; Kobayashi, S.; ... & Vitart, F. "The ERA‐Interim reanalysis: Configuration and performance of the data assimilation system." Quarterly Journal of the royal meteorological society, 137(656), 553-597, 2011.
+
+15. Vaswani, A.; Shazeer, N.; Parmar, N.; Uszkoreit, J.; Jones, L.; Gomez, A. N.; ... & Polosukhin, I. "Attention is all you need." In Advances in neural information processing systems (pp. 5998-6008), 2017.
+
+16. Wolpert, D. H. "Stacked generalization." Neural networks, 5(2), 241-259, 1992.
+
+---
 
 ### Citations
 
 - Information about SARAH-2 Solar Radiation Data was sourced from the official documentation provided by the [EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF)](https://www.cmsaf.eu/).
   
-- The explanation on the solar constant and its implications was based on readings from the [National Aeronautics and Space Administration (NASA)](https://www.nasa.gov/).
-
----
-
-The links provided are placeholders. You should replace them with actual links if available or remove if not relevant. The cited papers and websites can serve as a starting point for stakeholders who want to delve deeper into the topic.
-
----
-### References:
-
-[^1^]: Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. **"Adapting PVGIS to Trends in Climate, Technology and User Needs."** 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911.
-
-[^5^]: **European Centre for Medium-Range Weather Forecasts (ECMWF)**. ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
-
-### References:
-
-[^1^]: **GeoTIFF Format Specification**. A standard for georeferenced raster imagery. [GeoTIFF Specification](https://www.ogc.org/standards/geotiff).
-
----
-
-### References:
-
-- **Gracia Amillo, A.M. et al.** (2021). Adapting PVGIS to Trends in Climate, Technology and User Needs. *38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC)*, 907 - 911.
-- **European Centre for Medium-range Weather Forecast (ECMWF)**. [ERA5: Fifth generation of ECMWF atmospheric reanalyses of the global climate](https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5).
-- **GeoTIFF Format Specification**. [GeoTIFF Specification](https://www.ogc.org/standards/geotiff).
-
-### References:
-
-- **Duffie, J.A., & Beckman, W.A.** (2013). *Solar Engineering of Thermal Processes*. Wiley.
-- **Kumar, R., Rosen, M.A., & Kumar, A.** (2011). Performance evaluation of solar photovoltaic technologies under temperature variations. *Renewable and Sustainable Energy Reviews*, 15(9), 4436-4440.
-- **Muneer, T., Asif, M., & Munawwar, S.** (2007). Sustainable production of solar electricity with particular reference to the Indian economy. *Renewable and Sustainable Energy Reviews*, 11(8), 1621-1636.
-
-### References:
-
-- **Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I.** (2021). Adapting PVGIS to Trends in Climate, Technology and User Needs. *38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC)*, 907 - 911.
-- **Huld, T., Müller, R., & Gambardella, A.** (2012). A new solar radiation database for estimating PV performance in Europe and Africa. *Solar Energy*, 86(6), 1803-1815.
-- **Sengupta, M., Xie, Y., Lopez, A., Habte, A., Maclaurin, G., & Shelby, J.** (2018). The National Solar Radiation Data Base (NSRDB). *Renewable and Sustainable Energy Reviews*, 89, 51-60.
-
-### References:
-
-- **Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I.** (2021). Adapting PVGIS to Trends in Climate, Technology and User Needs. *38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC)*, 907 - 911.
-- **Sengupta, M., Xie, Y., Lopez, A., Habte, A., Maclaurin, G., & Shelby, J.** (2018). The National Solar Radiation Data Base (NSRDB). *Renewable and Sustainable Energy Reviews*, 89, 51-60.
-- **Huld, T., Müller, R., & Gambardella, A.** (2012). A new solar radiation database for estimating PV performance in Europe and Africa. *Solar Energy*, 86(6), 1803-1815.
-
-### References:
-
-- **Sengupta, M., Xie, Y., Lopez, A., Habte, A., Maclaurin, G., & Shelby, J.** (2018). The National Solar Radiation Data Base (NSRDB). *Renewable and Sustainable Energy Reviews*, 89, 51-60.
-  
-- **Huld, T., Müller, R., & Gambardella, A.** (2012). A new solar radiation database for estimating PV performance in Europe and Africa. *Solar Energy*, 86(6), 1803-1815.
-
-- **Dee, D. P., Uppala, S. M., Simmons, A. J., Berrisford, P., Poli, P., Kobayashi, S., ... & Vitart, F.** (2011). The ERA‐Interim reanalysis: Configuration and performance of the data assimilation system. *Quarterly Journal of the royal meteorological society*, 137(656), 553-597.
-
-### References:
-
-- **Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I.** (2017). Attention is all you need. In *Advances in neural information processing systems* (pp. 5998-6008).
-
-- **Wolpert, D. H.** (1992). Stacked generalization. *Neural networks*, 5(2), 241-259.
-
-- **Sengupta, M., Xie, Y., Lopez, A., Habte, A., Maclaurin, G., & Shelby, J.** (2018). The National Solar Radiation Data Base (NSRDB). *Renewable and Sustainable Energy Reviews*, 89, 51-60.
+- The explanation on the solar constant and its implications was based on readings from the [National Aeronautics and Space Administration (NASA)](https://www.nasa.gov/
