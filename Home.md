@@ -1,310 +1,173 @@
 # Solar Radiance Forecaster - Spain
----
-> **Note for Stakeholders and Interested Parties**:
-The information provided in this README serves as an executive summary of the Solar Radiance Forecaster project. For more advanced, real-time forecasting solutions, including higher granularity up to 30-minute intervals or cutting-edge forecasting methodologies, you are invited to connect with me directly on [LinkedIn](https://www.linkedin.com/in/sergiodavidescobar) for a tailored approach to meet your specific requirements.
----
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Data Collection and Preprocessing](#data)
-3. [Exploratory Data Analysis](#exploratory-data-analysis)
-4. [Modeling](#modeling)
-5. [Model Evaluation](#model-evaluation)
-6. [Insights](#insights)
-7. [Recommendations](#recommendations)
-8. [Limitations](#limitations)
-9. [Future Work](#future-work)
-10. [Acknowledgments](#acknowledgments) 
-11. [License](#license)
-12. [Contact](#contact)
+## Table of Contents: Comprehensive Analysis of "Solar Radiance Forecaster"
+
+1. [Solar Radiation Basics](#solar-basics)
+2. [Data Source Explanation](#data)
+3. [Data Characteristics](#exploratory-data-analysis)
+4. [Solar Radiation Estimation Techniques](#modeling)
+5. [Inclined Planes and Solar Radiation](#model-evaluation)
+6. [Cloud Impact on Solar Radiation](#insights)
+7. [Model Assumptions and Limitations](#recommendations)
+8. [Comparative Analysis](#limitations)
+9. [Future Enhancements](#future-work)
+10. [Conclusion and Stakeholder Implications](#acknowledgments) 
+11. [References & Further Reading](#references)
 
 ---
 
-## <a name="introduction"></a>1. Introduction
+## <a name="solar-basics"></a>1. Solar Radiation Basics
 
-Solar energy is a critical component of the global renewable energy portfolio. Effective solar radiation forecasting is vital for optimizing the utilization of this renewable resource and ensuring efficient grid management. This repository represents a benchmark in applying data science rigor and innovative algorithms to address the challenges of short-term solar radiation forecasting.
+### Introduction
 
-### 1.1 Project Overview
+Solar radiation is the electromagnetic energy emitted from the sun. The sun, being a star, emits radiations in all directions. These radiations, when they reach the Earth, play a pivotal role in determining the Earth's climate and temperature. In the context of solar energy harvesting, understanding the nuances of solar radiation becomes imperative. Solar radiation can be broadly classified into three components based on its interaction with the Earth's atmosphere and surface: direct, diffuse, and reflected.
 
-The SolarRadianceForecaster is an advanced predictive analytics platform, designed with machine learning algorithms to accurately forecast solar radiation in the short-term. Focused on the South Spain region, the model is optimized for a 60-minute forecast horizon, providing critical information to facilitate real-time decision-making in solar grid operations.
+### Components of Solar Radiation
 
-### 1.2 Objective
+1. **Direct (or Beam) Radiation**: 
+   - This is the solar radiation that reaches the Earth's surface without being scattered or absorbed in the atmosphere.
+   - It can be thought of as the radiation that casts shadows on a clear day.
+   - Direct radiation is most intense and is crucial for solar energy systems that track the sun.
 
-The core objective is to deliver high-precision forecasts of solar radiation for the upcoming 60 minutes. This enables stakeholders to make data-driven decisions for real-time grid balancing, thereby enhancing the efficiency and sustainability of solar energy utilization.
+2. **Diffuse Radiation**:
+   - As solar radiation passes through the Earth's atmosphere, some of it is scattered in all directions by atmospheric particles like water droplets, dust, and other particulates.
+   - This scattered radiation, which reaches the Earth's surface from all directions of the sky (other than the direct beam from the sun), is termed as diffuse radiation.
+   - On an overcast day, the sunlight we receive is predominantly diffuse radiation.
 
-### 1.3 Target Audience
+3. **Reflected Radiation**:
+   - The Earth's surface doesn't absorb all the radiation falling onto it. A certain fraction is reflected back into space.
+   - This component varies depending on the albedo (reflectivity) of the surface. For instance, snow-covered regions have a high albedo and hence reflect a significant portion of the incident sunlight.
+   - While this component doesn't directly impact solar panels, it's crucial when considering the overall energy balance of the planet.
 
-This project is designed to benefit a broad range of stakeholders, including:
+### Significance of the Solar Constant
 
-- **Solar Grid Operators**: For real-time electricity supply and demand management.
-- **Solar Farms and Energy Companies**: To maximize energy capture and storage efficiencies.
-- **Energy Regulators and Policymakers**: For data-driven decision-making on solar energy integration and policy formulation.
-- **Researchers and Data Scientists**: Seeking reliable models for renewable energy forecasting.
+The term "solar constant" refers to the amount of solar electromagnetic radiation received per unit area on a plane perpendicular to the rays, outside Earth's atmosphere. On average, its value is about 1361-1362 W/m^2. 
 
-### 1.4 Real-world Applications
+Factors affecting the value of the solar constant at the Earth's surface:
+- **Atmospheric Absorption and Scattering**: As solar radiation traverses the atmosphere, it gets absorbed and scattered by various atmospheric constituents, reducing its intensity.
+- **Earth's Orbital Variations**: The Earth's elliptical orbit means that its distance from the sun varies, affecting the intensity of received solar radiation.
+- **Solar Cycles**: The sun undergoes approximately 11-year cycles of varying activity, leading to minor changes in solar output.
 
-- **Grid Stability**: Assists in maintaining a balanced and stable electricity grid by providing accurate solar radiation forecasts.
-- **Energy Storage Management**: Enhances the efficiency of energy storage systems through optimal charge and discharge cycles.
-- **Operational Excellence**: Facilitates advanced operational strategies for solar farms, like dynamic solar panel adjustments for optimal energy capture.
-- **Risk Mitigation**: Provides crucial data for contingency planning during adverse weather conditions, minimizing operational risks.
+### Irradiance and Irradiation
 
----
-
-## <a name="data"></a>2. Data Collection and Preprocessing
-
-### 2.1 Data Sources - PVGIS (c) European Union, 2001-2023
-
-The dataset used for this project is sourced from the Photovoltaic Geographical Information System (PVGIS), which is a reliable and comprehensive database supported by the European Union. The data provides key metrics such as Global Beam Irradiance (Gb(i)), Global Diffuse Irradiance (Gd(i)), and Global Reflected Irradiance (Gr(i)), along with additional meteorological variables like temperature, wind speed, and solar elevation angle.
-
-### 2.2 Data Cleaning
-
-The initial dataset underwent rigorous cleaning processes, including:
-
-- **Time Alignment**: Ensured that all time series data is aligned in uniform time intervals.
-- **Outliers**: Anomaly detection was performed using Z-Score and Tukey Fences methods. Specifically, 680 and 381 anomalies were detected for the `Gd(i)` feature using these methods.
-- **Data Types**: Ensured that all columns are of the appropriate data type.
-
-### 2.3 Feature Engineering
-
-To improve the model's predictive capabilities, several new features were engineered:
-
-- **Lagged Features**: Variables like `Gb(i)`, `Gd(i)`, and `Gr(i)` were lagged at 1, 3, and 6 time intervals.
-- **Temporal Features**: Hour of the day, day of the week, month, and quarter were extracted.
-- **Moving Averages**: 3-period and 6-period moving averages were calculated for key features.
-- **Historical Values**: Past day values for the same time were incorporated.
-- **Cyclical Features**: Sinusoidal transformations were applied to capture cyclical patterns in hours and days.
-
-### 2.4 Data Imputation
-
-For the anomalies detected in the `Gd(i)` feature, data imputation was performed using the median of the dataset. The median was chosen over the mean for its resistance to outliers. After imputation, the dataset was verified to contain no missing or infinite values.
-
----
-
-## <a name="exploratory-data-analysis"></a>3. Exploratory Data Analysis (EDA)
-
-### 3.1 Time-Series Plotting
-
-Two types of time-series plotting techniques were used:
-
-- **Temporal Trends**: Time-series graphs of `Gb(i)`, `Gd(i)`, and `Gr(i)` were plotted to understand underlying patterns, trends, and seasonality.
-- **Hourly/Daily/Monthly Profiles**: The data were aggregated to hourly, daily, and monthly intervals to visualize diurnal, weekly, and seasonal patterns.
-
-### 3.2 Distribution Analysis
-
-To understand the statistical properties of the data, the following analyses were conducted:
-
-- **Histograms and Density Plots**: These were created for each variable, especially the newly engineered features, to understand their distribution.
-- **Box Plots**: These plots were used to understand the spread, skewness, and identify outliers in the dataset.
-
-### 3.3 Correlation Analysis
-
-Correlation between variables was assessed through:
-
-- **Heatmap**: A heatmap was generated to identify highly correlated variables.
-- **Pair Plots**: Scatter plots for selected pairs of features were created to visualize relationships.
-
-### 3.4 Statistical Tests
-
-Two types of statistical tests were applied:
-
-- **Stationarity Tests**: Augmented Dickey-Fuller tests were conducted on `Gb(i)`, `Gd(i)`, and `Gr(i)`, confirming stationarity in these variables.
-- **Normality Tests**: D'Agostino and Pearson's tests confirmed that the distributions of `Gb(i)`, `Gd(i)`, and `Gr(i)` were not normal, indicating the need for transformations if parametric methods are to be applied.
-
-### 3.5 Anomaly Detection
-
-Anomalies were identified using:
-
-- **Z-Score and Tukey Fences**: Anomalies were detected predominantly in the `Gd(i)` feature. The data points identified as anomalies were imputed with the median value of the respective variable.
-
----
-
-##  <a name="modeling"></a>4. Modeling
-
-### 4.1 Random Forest
-
-The Random Forest model was selected for its ability to capture complex relationships in the data. It was trained with 100 trees.
-
-**Performance Metrics on Validation Set:**
-- MAE: 9.13
-- MSE: 576.40
-- RMSE: 24.01
-- \( R^2 \): 0.995
-
-**Performance Metrics on Test Set:**
-- MAE: 9.80
-- MSE: 620.34
-- RMSE: 24.91
-- \( R^2 \): 0.994
-
-**Most Important Features:**
-- `Gr(i)`
-- `Gb(i)_ma3`
-- `Gd(i)`
-
-### 4.2 XGBoost
-
-The XGBoost model was trained with 100 estimators and a learning rate of 0.1.
-
-**Performance Metrics on Validation Set:**
-- MAE: 9.36
-- MSE: 472.78
-- RMSE: 21.74
-- \( R^2 \): 0.996
-
-**Performance Metrics on Test Set:**
-- MAE: 9.75
-- MSE: 477.64
-- RMSE: 21.85
-- \( R^2 \): 0.995
-
-**Most Important Features:**
-- `Gr(i)`
-- `Gb(i)_ma3`
-- `Gd(i)_ma6`
-
-### 4.3 Gradient Boosting Regressor
-
-The Gradient Boosting Regressor model was trained with 100 estimators and a learning rate of 0.1.
-
-**Performance Metrics on Validation Set:**
-- MAE: 18.99
-- MSE: 1612.02
-- RMSE: 40.15
-- \( R^2 \): 0.985
-
-**Performance Metrics on Test Set:**
-- MAE: 19.89
-- MSE: 1730.23
-- RMSE: 41.60
-- \( R^2 \): 0.983
-
-**Most Important Features:**
-- `Gr(i)`
-- `Gb(i)_ma3`
-- `Gd(i)`
-
-### 4.4 Long Short-Term Memory (LSTM)
-
-The LSTM model was implemented using TensorFlow's Keras API. The model consisted of one LSTM layer with 50 units followed by a dense layer. It was trained for 50 epochs with a batch size of 72.
-
-**Performance Metrics on Validation Set:**
-- MAE: 23.02
-
----
-
-##  <a name="model-evaluation"></a>5. Model Evaluation
-
-### 5.1 Metrics Used
-
-Four key metrics were used to evaluate the performance of the models:
-
-1. **Mean Absolute Error (MAE)**: Represents the average absolute difference between the observed actual outcomes and the predictions made by the model.
-2. **Mean Squared Error (MSE)**: Measures the average of the squares of the errors—that is, the average squared difference between the estimated values and the actual value.
-3. **Root Mean Squared Error (RMSE)**: The square root of MSE. It has the benefit of being in the same unit as the response variable.
-4. **Coefficient of Determination (\( R^2 \))**: Represents the proportion of the variance for the dependent variable that's explained by the independent variables in the model.
-
-### 5.2 Model Comparison
-
-Here's a summary of the performance metrics for each model:
-
-| Model                    | MAE (Validation) | MSE (Validation) | RMSE (Validation) | \( R^2 \) (Validation) | MAE (Test) | MSE (Test) | RMSE (Test) | \( R^2 \) (Test) |
-|--------------------------|------------------|------------------|-------------------|------------------------|------------|------------|-------------|------------------|
-| Random Forest            | 9.13             | 576.40           | 24.01              | 0.995                  | 9.80       | 620.34     | 24.91       | 0.994            |
-| XGBoost                  | 9.36             | 472.78           | 21.74              | 0.996                  | 9.75       | 477.64     | 21.85       | 0.995            |
-| Gradient Boosting        | 18.99            | 1612.02          | 40.15              | 0.985                  | 19.89      | 1730.23    | 41.60       | 0.983            |
-| LSTM                     | 23.02            | N/A              | N/A                | N/A                    | N/A        | N/A        | N/A         | N/A              |
-
-### 5.3 Statistical Significance
-
-A t-test was conducted to determine whether the means of the predicted and actual values are statistically different.
-
-- For Random Forest, XGBoost, and Gradient Boosting, the p-value was greater than 0.05, failing to reject the null hypothesis. This suggests that the means of the predicted and actual values are not statistically different, affirming the model's accuracy.
-- For LSTM, statistical testing was not conducted due to the model's different nature and evaluation metric (MAE only).
-
----
-
-##  <a name="insights"></a>6. Insights
-
-### 6.1 Key Findings
-
-1. **Model Performance**: The Random Forest and XGBoost models showed exceptional performance with an \( R^2 \) value exceeding 0.99 on both validation and test sets. These models are highly accurate and suitable for solar radiation forecasting.
+- **Irradiance**: Represents the power of solar radiation received per unit area. It's a measure of the intensity of sunlight hitting a surface at any given instant and is expressed in W/m^2. It varies throughout the day, affected by factors like the sun's position, atmospheric conditions, and cloud cover.
   
-2. **Feature Importance**: The 'Gr(i)' feature, representing global radiation, showed the highest importance across all tree-based models. This indicates its pivotal role in forecasting solar radiation.
+- **Irradiation**: While irradiance gives instantaneous power, irradiation provides the total energy received over a period. It's the summation of irradiance over time and is expressed in Wh/m^2. For solar energy systems, understanding irradiation is crucial since it indicates the energy potential over days, months, or years.
 
-3. **Statistical Significance**: T-tests conducted for tree-based models showed that the means of the predicted and actual values are not statistically different, affirming the models' accuracy.
+### Implications in Solar Energy Harvesting
 
-4. **Anomaly Handling**: Outliers in the 'Gd(i)' feature were effectively handled using median-based imputation, ensuring robustness in the models.
-
-5. **LSTM Limitations**: The LSTM model showed a higher MAE compared to other models, indicating room for improvement in neural network-based approaches.
-
-### 6.2 Implications
-
-1. **Operational Efficiency**: Accurate forecasting can significantly improve the efficiency of solar grid operations, aiding in real-time decision-making.
-
-2. **Resource Allocation**: Knowing the solar irradiance in advance can help in optimal allocation of energy resources, thereby reducing wastage.
-
-3. **Financial Benefits**: Improved forecasting can lead to better financial planning and pricing strategies for solar energy.
+Understanding the intricacies of solar radiation is fundamental to optimizing solar energy systems. For instance:
+- **Panel Orientation and Tilt**: By comprehending the dynamics of direct and diffuse radiations, solar panels can be oriented to maximize energy capture.
+- **Energy Storage**: Knowledge of irradiation patterns helps in predicting energy influx, aiding in efficient energy storage strategies.
+- **System Efficiency**: Grasping the nuances of solar radiation components enables the design of more efficient solar harvesting systems that can optimize energy capture from both direct and diffuse components.
 
 ---
 
-##  <a name="recommendations"></a>7. Recommendations
+## <a name="data"></a>2. Data Source Explanation: SARAH-2 Solar Radiation Data
 
-1. **Model Deployment**: Considering its high accuracy and reliability, the Random Forest model is recommended for immediate deployment.
+### 2.1 Origin and Coverage of SARAH-2
+
+The SARAH-2 (Satellite Application Facility on Climate Monitoring - Solar Radiation Data) is a comprehensive dataset, which is a product of the European Organization for the Exploitation of Meteorological Satellites (EUMETSAT). This dataset is a crucial component in solar radiation studies and applications, particularly for the European, African, and Asian regions[^1^].
+
+SARAH-2 provides insights based on the images captured by the METEOSAT geostationary satellites. These satellites cover a vast geographical span, extending from Europe and Africa to Asia, precisely within ±65° longitude and ±65° latitude. This wide coverage ensures that a significant portion of the Earth's surface, especially regions with substantial solar energy potential, is under observation[^1^].
+
+### 2.2 Derivation from METEOSAT Satellites
+
+The data in SARAH-2 isn't a mere collection of satellite images but is a result of advanced processing. The METEOSAT satellites capture images, which are then processed to identify various atmospheric parameters. Through these parameters, the presence and thickness of clouds can be discerned, which plays a crucial role in estimating the solar radiation reaching the Earth's surface[^1^]. This data transformation, from raw satellite images to actionable solar radiation data, involves a series of complex algorithms and calibrations, ensuring the reliability and accuracy of the SARAH-2 dataset.
+
+### 2.3 ERA5 Data Integration
+
+While SARAH-2 provides comprehensive coverage, there are certain areas not encompassed within its span, especially in regions beyond the reach of METEOSAT satellites. To ensure a seamless and complete dataset, the gaps in SARAH-2 are filled using data from ERA5. ERA5 is a global climate reanalysis dataset, produced by the European Centre for Medium-Range Weather Forecasts (ECMWF). It offers a broader spectrum of coverage, ensuring that areas not observed by SARAH-2 are adequately represented. This integration ensures that users of SARAH-2 receive a holistic view of solar radiation without geographical gaps[^5^].
+
+### 2.4 Significance of Long-Term Averages
+
+The data provided in SARAH-2 predominantly revolves around long-term averages calculated from hourly global and diffuse irradiance values. These long-term averages span the period from 2005 to 2020. The emphasis on long-term averages is crucial for a couple of reasons:
+
+1. **Consistency & Reliability**: Solar radiation can exhibit significant variability on a daily or even hourly basis. By focusing on long-term averages, the data becomes more consistent and less susceptible to short-term anomalies or outliers.
   
-2. **Real-time Anomaly Detection**: Implement a real-time anomaly detection and imputation system to maintain the model's performance.
-
-3. **User Interface**: Develop a user-friendly interface that enables grid operators to easily understand and utilize the forecast data.
+2. **Trend Analysis**: Long-term data allows for the identification of patterns and trends over time, which is essential for predictive modeling and understanding changes in solar radiation due to factors like climate change or atmospheric variations.
 
 ---
 
-##  <a name="limitations"></a>8. Limitations
 
-1. **No Real-time Validation**: The models were not validated in a real-time operational setting, which is the ultimate test of their utility.
 
-2. **Computational Expense**: The Random Forest and XGBoost models, despite their high accuracy, can be computationally intensive.
 
-3. **Data Dependency**: The models are highly dependent on the quality and quantity of the data. Any inconsistency in data collection can affect the performance.
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+3. **Data Characteristics**
+    - Details of the data's metadata
+    - Handling of missing values
 
-4. **LSTM Performance**: The LSTM model did not perform as well as the tree-based models, indicating limitations in capturing the time-dependent nature of the data.
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+4. **Solar Radiation Estimation Techniques**
+    - Ground-based radiation measurement challenges
+    - Satellite data in solar radiation estimation
+    - Introduction to Climate Reanalysis Data
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+5. **Inclined Planes and Solar Radiation**
+    - Significance of inclined solar panels
+    - Isotropic vs. Anisotropic models
+    - Circumsolar and horizon band in anisotropic models
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+6. **Cloud Impact on Solar Radiation**
+    - Cloud's effect on solar radiation components
+    - PVGIS methodologies for cloud cover
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+7. **Model Assumptions and Limitations**
+    - Assumptions made during modeling
+    - Potential limitations
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+8. **Comparative Analysis**
+    - Model validation against ground-based measurements
+    - Performance comparison: Satellite data vs. Climate Reanalysis Data
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+9. **Future Enhancements**
+    - Potential model improvements
+    - Integration of datasets from "SolarEnergyForecasting"
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+10. **Conclusion and Stakeholder Implications**
+    - Summary of key findings
+    - Recommendations and future areas of research
+
+## <a name="solar-basics"></a>1. Solar Radiation Basics
+11. ## References & Further Reading
+
+1. Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. **"Adapting PVGIS to Trends in Climate, Technology and User Needs."** 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911. [Link to Paper](#)
+
+2. **European Commission Joint Research Centre (JRC)**. PVGIS: A free tool by the JRC that offers maps and information on solar resources worldwide. [PVGIS Website](https://re.jrc.ec.europa.eu/pvg_tools/en/#MR)
+
+3. Li, D.H.W.; Lam, T.N.T. **"Determining the optimal tilt angle and orientation for solar energy collection based on measured solar radiance data."** International Journal of Photoenergy, 2007. [Link to Paper](#)
+
+4. Stoffel, T.; Renne, D.; Myers, D.; Wilcox, S.; Sengupta, M.; George, R.; Turchi, C. **"Concentrating Solar Power: Best Practices Handbook for the Collection and Use of Solar Resource Data."** NREL/TP-550-47465. [NREL Publications](https://www.nrel.gov/docs/fy10osti/47465.pdf)
+
+5. **EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF)**. Detailed information about the SARAH solar radiation data record. [CM SAF Website](https://www.cmsaf.eu/)
+
+6. **"Introduction to Solar Radiation."** Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/n/introduction-to-solar-radiation)
+
+### Citations
+
+- Information about SARAH-2 Solar Radiation Data was sourced from the official documentation provided by the [EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF)](https://www.cmsaf.eu/).
+  
+- The explanation on the solar constant and its implications was based on readings from the [National Aeronautics and Space Administration (NASA)](https://www.nasa.gov/).
 
 ---
 
-##  <a name="future-work"></a>9. Future Work
-
-1. **Hyperparameter Tuning**: Further tuning of model parameters can be carried out for performance optimization.
-
-2. **Inclusion of Additional Features**: Weather-related features like cloud cover could be included to improve the model.
-
-3. **Ensemble Methods**: Combining the strengths of different models into an ensemble could provide even better results.
-
-4. **Deep Learning Approaches**: More advanced neural network architectures can be experimented with for capturing complex patterns in the data.
-
-5. **Expanding the Scope**: The model can be adapted for other geographic locations and different time horizons.
+The links provided are placeholders. You should replace them with actual links if available or remove if not relevant. The cited papers and websites can serve as a starting point for stakeholders who want to delve deeper into the topic.
 
 ---
+### References:
 
-##  <a name="acknowledgments"></a>10. Acknowledgments
+[^1^]: Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. **"Adapting PVGIS to Trends in Climate, Technology and User Needs."** 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911.
 
-I would like to extend my deepest gratitude to everyone who contributed to the success of this project. Your expertise, feedback, and encouragement have been invaluable.
+[^5^]: **European Centre for Medium-Range Weather Forecasts (ECMWF)**. ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
 
-Special thanks go to the team of specialized scientists at PVGIS-SARAH2, funded by the European Union from 2001 to 2023. Your groundbreaking work in the field of solar radiation has laid the foundation for this project, and your collaboration has been a cornerstone in achieving the level of accuracy and reliability that this model provides.
 
-I also want to acknowledge the broader scientific community for their continuous work in advancing our understanding of solar energy, as well as the open-source community for providing the tools that make projects like this possible.
 
-Your contributions are not just powering this project; they are powering a more sustainable future for all.
-
----
-
-##  <a name="license"></a>11. License
-
-This project is licensed under the MIT License.
-
----
-
-##  <a name="contact"></a>12. Contact
-
-For any questions, feedback, or discussions, feel free to reach out to me:
-- [LinkedIn](https://www.linkedin.com/in/sergiodavidescobar)
 
 
 
