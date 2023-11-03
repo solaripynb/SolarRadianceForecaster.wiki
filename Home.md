@@ -386,8 +386,6 @@ In the grand tapestry of renewable energy, precise forecasting stands out as a c
 
 16. Wolpert, D. H. "Stacked generalization." Neural networks, 5(2), 241-259, 1992.
 
----
-
 ### Citations
 
 - Information about SARAH-2 Solar Radiation Data was sourced from the official documentation provided by the [EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF)](https://www.cmsaf.eu/).
