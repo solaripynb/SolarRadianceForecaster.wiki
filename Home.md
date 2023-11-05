@@ -1,4 +1,4 @@
-# Comprehensive Analysis of Solar Radiance Forecaster
+# Comprehensive Analysis of Solar Radiance Forecasting
 
 ## Table of Contents
  
