@@ -163,7 +163,7 @@ The SolarRadianceForecaster, tailored for South Spain, exhibits a high degree of
 
 5. EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF). Detailed information about the SARAH solar radiation data record. [CM SAF Website](https://www.cmsaf.eu/)
 
-6. "Introduction to Solar Radiation." Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/n/introduction-to-solar-radiation)
+6. "Introduction to Solar Radiation." Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/t/introduction-to-solar-radiation)
 
 7. European Centre for Medium-Range Weather Forecasts (ECMWF). ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
 
