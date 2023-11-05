@@ -151,8 +151,6 @@ The SolarRadianceForecaster, tailored for South Spain, exhibits a high degree of
 
 ## <a name="references"></a>11. References & Further Reading
 
-## References
-
 1. Gracia Amillo, A.M.; Taylor, N; Martinez A.M.; Dunlop E.D.; Mavrogiorgios P.; Fahl F.; Arcaro G.; Pinedo I. "Adapting PVGIS to Trends in Climate, Technology and User Needs." 38th European Photovoltaic Solar Energy Conference and Exhibition (PVSEC), 2021, 907 - 911.
 
 2. European Commission Joint Research Centre (JRC). PVGIS: A free tool by the JRC that offers maps and information on solar resources worldwide. [PVGIS Website](https://re.jrc.ec.europa.eu/pvg_tools/en/#MR)
