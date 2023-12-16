@@ -159,22 +159,20 @@ The SolarRadianceForecaster, tailored for South Spain, exhibits a high degree of
 
 4. Stoffel, T.; Renne, D.; Myers, D.; Wilcox, S.; Sengupta, M.; George, R.; Turchi, C. "Concentrating Solar Power: Best Practices Handbook for the Collection and Use of Solar Resource Data." NREL/TP-550-47465. [NREL Publications](https://www.nrel.gov/docs/fy10osti/47465.pdf)
 
-5. EUMETSAT Climate Monitoring Satellite Application Facility (CM SAF). Detailed information about the SARAH solar radiation data record. [CM SAF Website](https://www.cmsaf.eu/)
+5. "Introduction to Solar Radiation." Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/t/introduction-to-solar-radiation)
 
-6. "Introduction to Solar Radiation." Newport Corporation. A basic guide to understanding solar radiation, its components, and its significance. [Link to Guide](https://www.newport.com/t/introduction-to-solar-radiation)
+6. European Centre for Medium-Range Weather Forecasts (ECMWF). ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
 
-7. European Centre for Medium-Range Weather Forecasts (ECMWF). ERA5: Global climate reanalysis data produced by ECMWF. [ECMWF Website](https://www.ecmwf.int/).
+7. GeoTIFF Format Specification. A standard for georeferenced raster imagery. [GeoTIFF Specification](https://www.ogc.org/standards/geotiff).
 
-8. GeoTIFF Format Specification. A standard for georeferenced raster imagery. [GeoTIFF Specification](https://www.ogc.org/standards/geotiff).
+8. Duffie, J.A., & Beckman, W.A. "Solar Engineering of Thermal Processes". Wiley, 2013.
 
-9. Duffie, J.A., & Beckman, W.A. "Solar Engineering of Thermal Processes". Wiley, 2013.
+9. Kumar, R.; Rosen, M.A.; Kumar, A. "Performance evaluation of solar photovoltaic technologies under temperature variations." Renewable and Sustainable Energy Reviews, 15(9), 4436-4440, 2011.
 
-10. Kumar, R.; Rosen, M.A.; Kumar, A. "Performance evaluation of solar photovoltaic technologies under temperature variations." Renewable and Sustainable Energy Reviews, 15(9), 4436-4440, 2011.
+10. Muneer, T.; Asif, M.; Munawwar, S. "Sustainable production of solar electricity with particular reference to the Indian economy." Renewable and Sustainable Energy Reviews, 11(8), 1621-1636, 2007.
 
-11. Muneer, T.; Asif, M.; Munawwar, S. "Sustainable production of solar electricity with particular reference to the Indian economy." Renewable and Sustainable Energy Reviews, 11(8), 1621-1636, 2007.
+11. Huld, T.; Müller, R.; Gambardella, A. "A new solar radiation database for estimating PV performance in Europe and Africa." Solar Energy, 86(6), 1803-1815, 2012.
 
-12. Huld, T.; Müller, R.; Gambardella, A. "A new solar radiation database for estimating PV performance in Europe and Africa." Solar Energy, 86(6), 1803-1815, 2012.
+12. Sengupta, M.; Xie, Y.; Lopez, A.; Habte, A.; Maclaurin, G.; Shelby, J. "The National Solar Radiation Data Base (NSRDB)." Renewable and Sustainable Energy Reviews, 89, 51-60, 2018.
 
-13. Sengupta, M.; Xie, Y.; Lopez, A.; Habte, A.; Maclaurin, G.; Shelby, J. "The National Solar Radiation Data Base (NSRDB)." Renewable and Sustainable Energy Reviews, 89, 51-60, 2018.
-
-14. Dee, D. P.; Uppala, S. M.; Simmons, A. J.; Berrisford, P.; Poli, P.; Kobayashi, S.; ... & Vitart, F. "The ERA‐Interim reanalysis: Configuration and performance of the data assimilation system." Quarterly Journal of the royal meteorological society, 137(656), 553-597, 2011.
+13. Dee, D. P.; Uppala, S. M.; Simmons, A. J.; Berrisford, P.; Poli, P.; Kobayashi, S.; ... & Vitart, F. "The ERA‐Interim reanalysis: Configuration and performance of the data assimilation system." Quarterly Journal of the royal meteorological society, 137(656), 553-597, 2011.
